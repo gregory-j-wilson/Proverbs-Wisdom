@@ -1,0 +1,91 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import CoffeeCup from '../components/CoffeeCup.jsx';
+import VerseCard from '../components/VerseCard.jsx';
+import CategoryCard from '../components/CategoryCard.jsx';
+import { CATEGORIES, VERSES, getVerse, randomVerse, verseOfTheDay } from '../data/proverbs.js';
+
+export default function Home() {
+  const daily = verseOfTheDay();
+  const [refill, setRefill] = useState(null);
+  const foundation = getVerse('1:7');
+
+  return (
+    <>
+      <section className="hero">
+        <div className="wrap hero-inner">
+          <div>
+            <p className="eyebrow">Pour a cup · Sit with wisdom</p>
+            <h1>
+              Proverbs<em>Wisdom</em>
+            </h1>
+            <p className="lede">
+              All {VERSES.length} verses of Proverbs, sorted by the kind of wisdom you’re looking for: money, words,
+              friendship, family, work, anger, and more. Read in the World Messianic Bible.
+            </p>
+            <div className="hero-actions">
+              <Link to="/introduction" className="btn btn-gold">
+                Start with the foundation
+              </Link>
+              <Link to="/categories" className="btn btn-ghost">
+                Browse categories
+              </Link>
+            </div>
+          </div>
+          <div className="hero-cup">
+            <CoffeeCup size={200} />
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <div className="section-head">
+          <h2>Today’s Brew</h2>
+          <p className="muted">A proverb for today, the same for everyone who stops by.</p>
+        </div>
+        <VerseCard verse={daily} featured />
+      </section>
+
+      <section className="foundation-band">
+        <div className="wrap">
+          <p className="eyebrow">The first sip</p>
+          <blockquote>“{foundation.t}”</blockquote>
+          <p className="cite">Proverbs 1:7</p>
+          <Link to="/introduction" className="btn btn-ghost">
+            Why wisdom starts here →
+          </Link>
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <div className="section-head">
+          <h2>What do you want to be wise in?</h2>
+          <p className="muted">Twenty blends of wisdom. Every proverb is in at least one.</p>
+        </div>
+        <div className="cat-grid">
+          {CATEGORIES.slice(0, 8).map((c) => (
+            <CategoryCard key={c.id} cat={c} />
+          ))}
+        </div>
+        <p className="center">
+          <Link to="/categories" className="btn btn-ghost">
+            See all {CATEGORIES.length} categories
+          </Link>
+        </p>
+      </section>
+
+      <section className="wrap section refill">
+        <div className="section-head">
+          <h2>Coffee Break</h2>
+          <p className="muted">Five minutes? Pour a random proverb and think on it.</p>
+        </div>
+        {refill && <VerseCard verse={refill} />}
+        <p className="center">
+          <button className="btn btn-purple" onClick={() => setRefill(randomVerse())}>
+            {refill ? 'Pour another cup' : 'Pour me a proverb'}
+          </button>
+        </p>
+      </section>
+    </>
+  );
+}
