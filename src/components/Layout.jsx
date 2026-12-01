@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext.jsx';
+import { useSelection } from '../lib/Selection.jsx';
 import { BeanIcon, MenuIcon } from './Icons.jsx';
 
 const NAV = [
@@ -15,14 +16,15 @@ export default function Layout() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { sel } = useSelection();
 
   useEffect(() => {
     setOpen(false);
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
-    <div className="app">
+    <div className={`app ${sel ? 'sheet-open' : ''}`}>
       <header className="site-header">
         <div className="wrap header-inner">
           <Link to="/" className="brand">

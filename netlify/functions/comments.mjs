@@ -3,10 +3,10 @@ import { store } from '../lib/store.mjs';
 import { json, error, body } from '../lib/http.mjs';
 import { userFromRequest } from '../lib/auth.mjs';
 
-// Each comment is its own blob, keyed "<chapter>-<verse>/<timestamp>-<id>",
+// Each comment is its own blob, keyed "<chapter>_<verse>[-<end>]/<timestamp>-<id>",
 // so concurrent posts never overwrite each other.
-const REF = /^(\d{1,2}):(\d{1,2})$/;
-const prefixFor = (ref) => ref.replace(':', '-') + '/';
+const REF = /^(\d{1,2}):(\d{1,2})(?:-(\d{1,2}))?$/;
+const prefixFor = (ref) => ref.replace(":", "_") + "/";
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -27,7 +27,7 @@ export default async (req) => {
   if (req.method === 'POST') {
     const { ref = '', text = '' } = await body(req);
     const m = REF.exec(ref);
-    if (!m || +m[1] < 1 || +m[1] > 31) return error('Invalid verse reference.');
+    if (!m || +m[1] < 1 || +m[1] > 31 || (m[3] && +m[3] <= +m[2])) return error('Invalid verse reference.');
     const clean = String(text).trim();
     if (!clean) return error('Comment cannot be empty.');
     if (clean.length > 1000) return error('Comments are limited to 1000 characters.');

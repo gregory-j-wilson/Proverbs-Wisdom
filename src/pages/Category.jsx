@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import VerseCard from '../components/VerseCard.jsx';
+import PassageCard from '../components/PassageCard.jsx';
 import { HeartIcon } from '../components/Icons.jsx';
-import { CATEGORIES, CATEGORY_MAP, cupsFor, versesIn } from '../data/proverbs.js';
+import { CATEGORIES, CATEGORY_MAP, cupsFor, groupPassages, versesIn } from '../data/proverbs.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -21,6 +21,7 @@ export default function Category() {
   const list = all
     .filter((v) => mode === 'all' || isPrimary(v))
     .filter((v) => !filter || v.t.toLowerCase().includes(filter.toLowerCase()));
+  const passages = groupPassages(list);
   const { minutes, cups } = cupsFor(all);
   const fav = isFavCategory(cat.id);
   const idx = CATEGORIES.indexOf(cat);
@@ -67,10 +68,13 @@ export default function Category() {
         </div>
       </div>
 
-      <p className="muted small">Showing {list.length} verses in Bible order.</p>
+      <p className="muted small">
+        Showing {list.length} verses in {passages.length} passages, in Bible order. Tap ⋯ beside a verse to save,
+        comment on or copy it.
+      </p>
       <div className="verse-list">
-        {list.map((v) => (
-          <VerseCard key={`${v.c}:${v.v}`} verse={v} hideCat={cat.id} term={filter} />
+        {passages.map((g) => (
+          <PassageCard key={`${g[0].c}:${g[0].v}`} verses={g} hideCat={cat.id} term={filter} />
         ))}
       </div>
 

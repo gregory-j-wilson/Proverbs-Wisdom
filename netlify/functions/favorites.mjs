@@ -2,7 +2,7 @@ import { store } from '../lib/store.mjs';
 import { json, error, body } from '../lib/http.mjs';
 import { userFromRequest } from '../lib/auth.mjs';
 
-const REF = /^\d{1,2}:\d{1,2}$/;
+const REF = /^\d{1,2}:\d{1,2}(-\d{1,2})?$/;
 const CAT = /^[a-z-]{2,30}$/;
 const clean = (list, re, max) =>
   Array.isArray(list) ? [...new Set(list.filter((x) => typeof x === 'string' && re.test(x)))].slice(0, max) : [];

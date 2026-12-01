@@ -1,0 +1,56 @@
+import { Fragment, useMemo } from 'react';
+import { parseRef } from '../data/proverbs.js';
+import { useAuth } from '../lib/AuthContext.jsx';
+import { useSelection } from '../lib/Selection.jsx';
+
+function highlight(text, term) {
+  if (!term) return text;
+  const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig');
+  return text.split(re).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
+}
+
+// Verses on their own lines with superscript numbers, a ⋯ options button to the
+// left of each, and optional section headings / breaks (Map verse -> heading).
+export default function Scripture({ verses, breaks, term, anchors }) {
+  const { open, isSelected } = useSelection();
+  const { favorites } = useAuth();
+
+  const saved = useMemo(() => {
+    const set = new Set();
+    for (const ref of favorites.verses) {
+      const p = parseRef(ref);
+      if (p) for (let v = p.from; v <= p.to; v++) set.add(`${p.c}:${v}`);
+    }
+    return set;
+  }, [favorites.verses]);
+
+  return (
+    <div className="scripture">
+      {verses.map((v) => {
+        const brk = breaks?.get(v.v);
+        const selected = isSelected(v);
+        const isSaved = saved.has(`${v.c}:${v.v}`);
+        return (
+          <Fragment key={`${v.c}:${v.v}`}>
+            {brk !== undefined && v !== verses[0] && (brk ? null : <div className="section-break" aria-hidden="true" />)}
+            {brk && <h3 className="section-heading">{brk}</h3>}
+            <div className={`sv ${selected ? 'sel' : ''}`} id={anchors ? `v${v.v}` : undefined}>
+              <button
+                className={`vdot ${isSaved ? 'saved' : ''} ${selected ? 'on' : ''}`}
+                onClick={() => open(v.c, v.v)}
+                aria-label={`Options for verse ${v.v}${isSaved ? ' (saved)' : ''}`}
+                title={isSaved ? 'Saved · options' : 'Save, comment or copy'}
+              >
+                {isSaved ? '♥' : '⋯'}
+              </button>
+              <p>
+                <sup>{v.v}</sup>
+                {highlight(v.t, term)}
+              </p>
+            </div>
+          </Fragment>
+        );
+      })}
+    </div>
+  );
+}

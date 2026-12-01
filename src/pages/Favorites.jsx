@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import CategoryCard from '../components/CategoryCard.jsx';
-import VerseCard from '../components/VerseCard.jsx';
+import PassageCard from '../components/PassageCard.jsx';
 import CoffeeCup from '../components/CoffeeCup.jsx';
-import { CATEGORY_MAP, getVerse } from '../data/proverbs.js';
+import { CATEGORY_MAP, parseRef, passageOf } from '../data/proverbs.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 
 export default function Favorites() {
@@ -23,10 +23,11 @@ export default function Favorites() {
   }
 
   const cats = favorites.categories.map((id) => CATEGORY_MAP[id]).filter(Boolean);
-  const verses = favorites.verses
-    .map(getVerse)
-    .filter(Boolean)
-    .sort((a, b) => a.c - b.c || a.v - b.v);
+  const passages = favorites.verses
+    .filter((r) => parseRef(r))
+    .sort((a, b) => parseRef(a).c - parseRef(b).c || parseRef(a).from - parseRef(b).from)
+    .map(passageOf)
+    .filter((g) => g.length);
 
   return (
     <div className="wrap section">
@@ -47,14 +48,14 @@ export default function Favorites() {
       )}
 
       <h2>Saved verses</h2>
-      {verses.length ? (
+      {passages.length ? (
         <div className="verse-list">
-          {verses.map((v) => (
-            <VerseCard key={`${v.c}:${v.v}`} verse={v} />
+          {passages.map((g) => (
+            <PassageCard key={`${g[0].c}:${g[0].v}-${g.at(-1).v}`} verses={g} />
           ))}
         </div>
       ) : (
-        <p className="muted">No verses saved yet. Tap the heart on any proverb to keep it here.</p>
+        <p className="muted">No verses saved yet. Tap ⋯ beside any verse, or the heart on a verse card, to keep it here.</p>
       )}
     </div>
   );
