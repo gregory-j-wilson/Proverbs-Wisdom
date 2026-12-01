@@ -6,7 +6,7 @@ function Passage({ c, from, to }) {
     <div className="passage">
       {getRange(c, from, to).map((v) => (
         <p key={v.v}>
-          <sup>{v.v}</sup> {v.t}
+          <sup className="notranslate" translate="no">{v.v}</sup> {v.t}
         </p>
       ))}
       <p className="cite">

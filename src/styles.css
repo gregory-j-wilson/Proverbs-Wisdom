@@ -413,3 +413,19 @@ input, textarea { font: inherit; }
   .vdot { width: 24px; height: 24px; }
   .section-heading { margin-left: 34px; }
 }
+
+/* Language picker (Google Translate) */
+.lang-picker { display: inline-flex; align-items: center; gap: 6px; color: var(--beige-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px 4px 10px; position: relative; }
+.lang-picker:hover, .lang-picker:focus-within { border-color: var(--gold); color: var(--gold); }
+.lang-picker select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: inherit; font: inherit; font-size: .95rem; padding: 2px 14px 2px 0; cursor: pointer; outline: none; max-width: 130px; }
+.lang-picker::after { content: '▾'; position: absolute; right: 10px; font-size: .7rem; pointer-events: none; }
+.lang-picker option { background: var(--bg-2); color: var(--beige); }
+@media (max-width: 860px) {
+  .nav .lang-picker { margin: 6px 0; padding: 8px 12px; border-radius: 10px; }
+  .nav .lang-picker select { max-width: none; flex: 1; font-size: 1rem; }
+}
+/* Hide Google's own toolbar, tooltips and hover highlights */
+.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip, .goog-te-spinner-pos,
+.VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-yAWNEb-L7lbkb { display: none !important; }
+body { top: 0 !important; position: static !important; }
+.goog-text-highlight, font font { background: none !important; box-shadow: none !important; }

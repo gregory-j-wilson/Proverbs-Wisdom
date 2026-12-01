@@ -109,7 +109,7 @@ function VerseSheet() {
         <div className="sheet-preview">
           {verses.map((v) => (
             <span key={v.v}>
-              <sup>{v.v}</sup>
+              <sup className="notranslate" translate="no">{v.v}</sup>
               {v.t}{' '}
             </span>
           ))}

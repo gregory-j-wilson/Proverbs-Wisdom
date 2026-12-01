@@ -44,7 +44,7 @@ export default function Scripture({ verses, breaks, term, anchors }) {
                 {isSaved ? '♥' : '⋯'}
               </button>
               <p>
-                <sup>{v.v}</sup>
+                <sup className="notranslate" translate="no">{v.v}</sup>
                 {highlight(v.t, term)}
               </p>
             </div>

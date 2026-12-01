@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { useSelection } from '../lib/Selection.jsx';
 import { BeanIcon, MenuIcon } from './Icons.jsx';
+import LanguagePicker from './LanguagePicker.jsx';
 
 const NAV = [
   ['/introduction', 'Introduction'],
@@ -27,7 +28,7 @@ export default function Layout() {
     <div className={`app ${sel ? 'sheet-open' : ''}`}>
       <header className="site-header">
         <div className="wrap header-inner">
-          <Link to="/" className="brand">
+          <Link to="/" className="brand notranslate" translate="no">
             <BeanIcon width={26} height={26} />
             <span>
               Proverbs<em>Wisdom</em>
@@ -42,6 +43,7 @@ export default function Layout() {
                 {label}
               </NavLink>
             ))}
+            <LanguagePicker />
             {user ? (
               <button className="nav-user" onClick={logout} title="Sign out">
                 {user.name.split(' ')[0]} · Sign out
