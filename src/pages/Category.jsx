@@ -32,7 +32,6 @@ export default function Category() {
         ← All categories
       </Link>
       <header className={`cat-hero accent-${cat.accent}`}>
-        <span className="cat-blend">{cat.blend}</span>
         <h1>{cat.title}</h1>
         <p className="lede">{cat.description}</p>
         <div className="cat-meta">
@@ -77,7 +76,7 @@ export default function Category() {
 
       <p className="center">
         <Link to={`/categories/${next.id}`} className="btn btn-ghost">
-          Next blend: {next.title} →
+          Next category: {next.title} →
         </Link>
       </p>
     </div>

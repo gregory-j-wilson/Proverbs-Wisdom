@@ -6,7 +6,7 @@ Coffee-house theme: dark brown, beige, gold, forest green and plum, set in Cormo
 
 ## Features
 - **Introduction**: the purpose of Proverbs, the fear of the LORD as the foundation (1:7), and the rest of chapter 1.
-- **20 categories** ("blends"), from Words & Speech and Money to Anger and Friendship. Every verse is in at least one.
+- **20 categories**, from Words & Speech and Money to Anger and Friendship. Every verse is in at least one.
 - **Chapters** view (with today's chapter), **search**, verse of the day and random "Coffee Break" verses.
 - **Accounts** (sign up and sign in), **saved verses and categories** ("My Cup"), and **comments** on any verse.
 

@@ -7,7 +7,6 @@ export const CATEGORIES = [
     id: 'foundation',
     title: 'Fear of the LORD',
     subtitle: 'The foundation of all wisdom',
-    blend: 'House Blend',
     accent: 'gold',
     description:
       'Reverence, trust and humility before God: the starting point from which every other kind of wisdom grows.',
@@ -17,7 +16,6 @@ export const CATEGORIES = [
     id: 'wisdom',
     title: 'Seeking Wisdom',
     subtitle: 'Understanding, knowledge & discernment',
-    blend: 'Dark Roast',
     accent: 'green',
     description:
       'What wisdom is, what it is worth, and how to search for it like hidden treasure.',
@@ -27,7 +25,6 @@ export const CATEGORIES = [
     id: 'teachable',
     title: 'Correction & Teachability',
     subtitle: 'Receiving instruction and rebuke',
-    blend: 'Slow Pour',
     accent: 'purple',
     description:
       'The wise love correction; the fool hates it. How to receive counsel, discipline and reproof.',
@@ -37,7 +34,6 @@ export const CATEGORIES = [
     id: 'words',
     title: 'Words & Speech',
     subtitle: 'The power of the tongue',
-    blend: 'Espresso',
     accent: 'gold',
     description:
       'Life and death are in the power of the tongue. Gossip, honesty, gentle answers and knowing when to keep silent.',
@@ -47,7 +43,6 @@ export const CATEGORIES = [
     id: 'money',
     title: 'Money & Generosity',
     subtitle: 'Wealth, poverty, giving & debt',
-    blend: 'Golden Crema',
     accent: 'gold',
     description:
       'Riches that fly away, honest gain, caring for the poor, the danger of debt and the blessing of a generous hand.',
@@ -57,7 +52,6 @@ export const CATEGORIES = [
     id: 'work',
     title: 'Work & Diligence',
     subtitle: 'Hard work, laziness & planning ahead',
-    blend: 'Morning Grind',
     accent: 'green',
     description:
       'Learn from the ant. The diligent are made rich, the sluggard sleeps through the harvest.',
@@ -67,7 +61,6 @@ export const CATEGORIES = [
     id: 'family',
     title: 'Marriage & Family',
     subtitle: 'Spouses, parents & children',
-    blend: 'Family Roast',
     accent: 'purple',
     description:
       'A worthy wife, a wise son, honoring father and mother, training up a child and building a house that stands.',
@@ -81,7 +74,6 @@ export const CATEGORIES = [
     id: 'humility',
     title: 'Pride & Humility',
     subtitle: 'Before honor comes humility',
-    blend: 'Humble Bean',
     accent: 'gold',
     description:
       'Pride goes before destruction. The humble receive honor, the haughty are brought low.',
@@ -91,7 +83,6 @@ export const CATEGORIES = [
     id: 'self-control',
     title: 'Anger & Self-Control',
     subtitle: 'Patience, temper & temperance',
-    blend: 'Decaf (Calm Spirit)',
     accent: 'green',
     description:
       'Slow to anger, ruling one’s own spirit, avoiding strife, and moderation in food and drink.',
@@ -101,7 +92,6 @@ export const CATEGORIES = [
     id: 'companions',
     title: 'Friendship & Companions',
     subtitle: 'Choose your company wisely',
-    blend: 'Shared Pot',
     accent: 'purple',
     description:
       'A friend loves at all times. Walk with the wise and become wise; beware the company of fools.',
@@ -111,7 +101,6 @@ export const CATEGORIES = [
     id: 'neighbor',
     title: 'Kindness & Neighbors',
     subtitle: 'Love, mercy & doing good',
-    blend: 'Neighborly Latte',
     accent: 'gold',
     description:
       'Do not withhold good from those to whom it is due. Kindness, mercy, love and how we treat those around us.',
@@ -121,7 +110,6 @@ export const CATEGORIES = [
     id: 'integrity',
     title: 'Integrity & Righteousness',
     subtitle: 'Honesty, uprightness & justice',
-    blend: 'Single Origin',
     accent: 'green',
     description:
       'The upright walk securely. Honest scales, faithful dealing, justice and a life without hidden crookedness.',
@@ -131,7 +119,6 @@ export const CATEGORIES = [
     id: 'wicked',
     title: 'The Way of the Wicked',
     subtitle: 'Warnings about evil & its end',
-    blend: 'Bitter Cup',
     accent: 'purple',
     description:
       'Where evil leads. The path of the wicked is like darkness; they stumble and do not know over what.',
@@ -141,7 +128,6 @@ export const CATEGORIES = [
     id: 'fools',
     title: 'Fools & Folly',
     subtitle: 'The simple, the scoffer & the fool',
-    blend: 'Burnt Batch',
     accent: 'gold',
     description:
       'Like a dog returning to its vomit. Recognizing folly in others, and in ourselves, so we can turn from it.',
@@ -151,7 +137,6 @@ export const CATEGORIES = [
     id: 'purity',
     title: 'Sexual Purity',
     subtitle: 'Faithfulness & guarding your heart',
-    blend: 'Pure Pour',
     accent: 'purple',
     description:
       'Warnings against the adulteress and the path to her house, and the joy of faithful love.',
@@ -161,7 +146,6 @@ export const CATEGORIES = [
     id: 'leadership',
     title: 'Leadership & Authority',
     subtitle: 'Kings, rulers & those who govern',
-    blend: 'Royal Reserve',
     accent: 'gold',
     description:
       'Righteousness exalts a nation. Wisdom for rulers, and for those who serve under them.',
@@ -171,7 +155,6 @@ export const CATEGORIES = [
     id: 'heart',
     title: 'The Heart & Emotions',
     subtitle: 'Joy, sorrow, hope & inner life',
-    blend: 'Comfort Mug',
     accent: 'green',
     description:
       'Guard your heart, for from it flow the springs of life. Wisdom for joy, grief, anxiety and hope.',
@@ -181,7 +164,6 @@ export const CATEGORIES = [
     id: 'plans',
     title: 'Plans & Decisions',
     subtitle: 'Guidance, steps & the future',
-    blend: 'Pour-Over',
     accent: 'purple',
     description:
       'Many plans are in a person’s heart, but the LORD’s purpose will stand. Wisdom for choices and the road ahead.',
@@ -191,7 +173,6 @@ export const CATEGORIES = [
     id: 'life',
     title: 'Life, Death & Reward',
     subtitle: 'Consequences & what endures',
-    blend: 'Last Drop',
     accent: 'gold',
     description:
       'The fountain of life, long days, the grave, and how what we sow we reap.',
@@ -201,7 +182,6 @@ export const CATEGORIES = [
     id: 'nature',
     title: 'Lessons from Creation',
     subtitle: 'Wisdom from animals & the natural world',
-    blend: 'Wild Harvest',
     accent: 'green',
     description:
       'Ants, badgers, locusts, lizards, eagles and lions: the created world as a classroom of wisdom.',

@@ -60,7 +60,7 @@ export default function Home() {
       <section className="wrap section">
         <div className="section-head">
           <h2>What do you want to be wise in?</h2>
-          <p className="muted">Twenty blends of wisdom. Every proverb is in at least one.</p>
+          <p className="muted">Twenty categories of wisdom. Every proverb is in at least one.</p>
         </div>
         <div className="cat-grid">
           {CATEGORIES.slice(0, 8).map((c) => (

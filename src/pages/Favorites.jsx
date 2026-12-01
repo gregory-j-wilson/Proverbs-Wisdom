@@ -42,7 +42,7 @@ export default function Favorites() {
         </div>
       ) : (
         <p className="muted">
-          No categories saved yet. <Link to="/categories">Browse the menu</Link> and tap “Save category”.
+          No categories saved yet. <Link to="/categories">Browse categories</Link> and tap “Save category”.
         </p>
       )}
 

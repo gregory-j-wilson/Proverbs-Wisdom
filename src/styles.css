@@ -125,7 +125,7 @@ input, textarea { font: inherit; }
 .cat-card h3 { margin: 4px 0 4px; color: var(--beige); font-size: 1.5rem; }
 .cat-card p { margin: 0 0 14px; color: var(--muted); font-size: 0.98rem; }
 .cat-count { margin-top: auto; font-size: 0.85rem; color: var(--gold); }
-.cat-blend { font-family: var(--display); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 700; }
+
 .accent-gold { border-left: 4px solid var(--gold-2); }
 .accent-green { border-left: 4px solid var(--green-2); background: linear-gradient(135deg, rgba(47, 74, 55, 0.45), var(--surface) 70%); }
 .accent-purple { border-left: 4px solid var(--purple-2); background: linear-gradient(135deg, rgba(61, 42, 76, 0.55), var(--surface) 70%); }
