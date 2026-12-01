@@ -77,8 +77,26 @@ export default function Introduction() {
         </p>
         <h3>What “the fear of the LORD” means</h3>
         <p>
-          This is not terror that drives us away. It is reverent awe that draws us near: taking God seriously,
-          trusting Him more than ourselves, and wanting to live His way. Proverbs fills in the picture:
+          The fear of the LORD is reverent awe: taking God seriously, trusting Him more than ourselves, and wanting to
+          live His way. But it is also, honestly, <em>fear</em>. God is holy and just, and He punishes sin. Jesus
+          (Yeshua) said it plainly:
+        </p>
+        <blockquote className="quote">
+          “Don’t be afraid of those who kill the body, but are not able to kill the soul. Rather, fear him who is able
+          to destroy both soul and body in Gehinnom.” <span>Matthew 10:28 (WMB)</span>
+        </blockquote>
+        <p>
+          Knowing that God has the power to judge, and that sin leads ultimately to eternal punishment, is often what
+          first brings a person to repentance. It wakes us up to how serious sin is and sends us running to Him for
+          mercy. And it keeps doing its work after that. When temptation comes, remembering the pain God can allow
+          sin to bring, in this life and the next, is a strong motive to turn away from it:
+        </p>
+        <Quote r="16:6" />
+        <p>
+          Of course, that is not the whole of it. We love Him, we respect Him, and we <em>want</em> to follow Him,
+          because He first loved us. A child who loves a good father still respects his discipline, and the LORD
+          “corrects, even as a father reproves the son in whom he delights” (3:12). Love and fear are not opposites
+          here; they work together to keep us close to Him. Proverbs fills in the picture:
         </p>
         <ul>
           <li>
