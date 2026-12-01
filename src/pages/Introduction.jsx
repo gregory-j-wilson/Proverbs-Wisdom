@@ -25,7 +25,7 @@ const Quote = ({ r }) => (
 
 export default function Introduction() {
   return (
-    <div className="wrap narrow section intro">
+    <div className="wrap narrow intro">
       <p className="eyebrow">Introduction</p>
       <h1>Before the first proverb</h1>
       <p className="lede">
