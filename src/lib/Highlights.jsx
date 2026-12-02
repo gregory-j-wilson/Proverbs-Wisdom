@@ -44,9 +44,46 @@ function caretAt(x, y) {
     node = r.startContainer;
     off = r.startOffset;
   } else return null;
-  const el = (node.nodeType === 3 ? node.parentElement : node)?.closest?.('.vt[data-ref]');
+  const host = node.nodeType === 3 ? node.parentElement : node;
+  if (host?.closest?.('.sel-handle')) return null;
+  const el = host?.closest?.('.vt[data-ref]');
   if (!el) return null;
   return { idx: verseEls().indexOf(el), ref: el.dataset.ref, off: offsetIn(el, node, off) };
+}
+
+// Like caretAt, but when the point is in a gap (between verses, in the margin)
+// it uses the nearest verse, so drags never stall.
+function caretNear(x, y) {
+  const hit = caretAt(x, y);
+  if (hit) return hit;
+  let best = null;
+  for (const el of verseEls()) {
+    for (const r of el.getClientRects()) {
+      const dy = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0;
+      const dx = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
+      const d = dy * 4 + dx; // prefer the right line over the right column
+      if (!best || d < best.d) best = { d, r };
+    }
+  }
+  if (!best) return null;
+  const { r } = best;
+  return caretAt(Math.min(Math.max(x, r.left + 1), r.right - 1), Math.min(Math.max(y, r.top + 2), r.bottom - 2));
+}
+
+// Letter-level position, nudged onto a word edge when within one letter of it,
+// so whole words are easy to hit but partial words are still possible.
+function letterAt(c) {
+  const text = verseEls()[c.idx]?.textContent || '';
+  let off = Math.min(Math.max(c.off, 0), text.length);
+  let s = off;
+  let e = off;
+  while (s > 0 && WORD.test(text[s - 1])) s--;
+  while (e < text.length && WORD.test(text[e])) e++;
+  if (e > s && off > s && off < e) {
+    if (off - s <= 1) off = s;
+    else if (e - off <= 1) off = e;
+  }
+  return { ...c, off };
 }
 
 const WORD = /[\p{L}\p{N}’'-]/u;
@@ -142,20 +179,25 @@ export function HighlightsProvider({ children }) {
       if (!down || down.type !== 'mouse') return;
       if (!down.dragging && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) return;
       const a = caretAt(down.x, down.y);
-      const b = caretAt(e.clientX, e.clientY);
-      const wa = a && wordAt(a);
-      const wb = b && wordAt(b);
-      if (!wa || !wb) return;
+      const b = caretNear(e.clientX, e.clientY);
+      if (!a || !b) return;
+      const pa = letterAt(a);
+      const pb = letterAt(b);
+      if (cmp(pa, pb) === 0) return;
+      if (!down.dragging) document.body.classList.add('sel-dragging');
       down.dragging = true;
       closeSheet();
-      const [first, last] = cmp(wa.start, wb.start) <= 0 ? [wa, wb] : [wb, wa];
-      setSel({ start: first.start, end: last.end, phase: 'range' });
+      const [start, end] = cmp(pa, pb) < 0 ? [pa, pb] : [pb, pa];
+      setSel({ start, end, phase: 'range' });
     };
 
     const onUp = (e) => {
       const d = down;
       down = null;
-      if (d?.dragging) lastDragEnd = Date.now();
+      if (d?.dragging) {
+        lastDragEnd = Date.now();
+        document.body.classList.remove('sel-dragging');
+      }
       if (!d || d.dragging) return;
       if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || Date.now() - d.t > 700) return;
       const c = caretAt(e.clientX, e.clientY);
@@ -173,7 +215,10 @@ export function HighlightsProvider({ children }) {
       }
     };
 
-    const onCancel = () => (down = null);
+    const onCancel = () => {
+      down = null;
+      document.body.classList.remove('sel-dragging');
+    };
 
     // A click anywhere else (not text, toolbar or handle) clears the selection.
     const onClick = (e) => {
@@ -203,16 +248,20 @@ export function HighlightsProvider({ children }) {
     const knob = e.currentTarget;
     knob.setPointerCapture?.(e.pointerId);
     document.body.classList.add('sel-dragging');
-    // Aim just above the finger/knob so the text stays visible.
-    const lift = e.pointerType === 'mouse' ? 14 : 30;
+    // Track the finger 1:1 from where it grabbed the handle: the target is the
+    // handle's own text line, moved by however far the finger has moved. One
+    // line of finger movement = one line of text.
+    const line = knob.parentElement.getBoundingClientRect();
+    const dx = e.clientX - line.left;
+    const dy = e.clientY - (line.top + line.height / 2);
 
     const move = (ev) => {
-      const c = caretAt(ev.clientX, ev.clientY - lift);
-      const w = c && wordAt(c);
+      const c = caretNear(ev.clientX - dx, ev.clientY - dy);
       const cur = selRef.current;
-      if (!w || !cur) return;
-      if (which === 'start' && cmp(w.start, cur.end) < 0) setSel({ ...cur, start: w.start, phase: 'range' });
-      if (which === 'end' && cmp(w.end, cur.start) > 0) setSel({ ...cur, end: w.end, phase: 'range' });
+      if (!c || !cur) return;
+      const p = letterAt(c);
+      if (which === 'start' && cmp(p, cur.end) < 0) setSel({ ...cur, start: p, phase: 'range' });
+      if (which === 'end' && cmp(p, cur.start) > 0) setSel({ ...cur, end: p, phase: 'range' });
     };
     const up = () => {
       lastDragEnd = Date.now();

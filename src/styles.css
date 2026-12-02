@@ -483,3 +483,5 @@ body.textsel-open main { padding-bottom: 150px; }
   .hl-bar { padding: 0; }
   .hl-bar-inner { border-radius: 18px 18px 0 0; border-bottom: 0; }
 }
+/* While dragging, let position lookups see the text under the handles. */
+body.sel-dragging .sel-handle, body.sel-dragging .sel-knob, body.sel-dragging .sel-knob::after { pointer-events: none; }
