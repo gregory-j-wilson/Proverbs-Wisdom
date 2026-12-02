@@ -69,9 +69,9 @@ export default function Category() {
       </div>
 
       <p className="muted small">
-        Showing {list.length} verses in {passages.length} passages, in Bible order. Tap ⋯ beside a verse to save,
-        comment on or copy it.
+        Showing {list.length} verses in {passages.length} passages, in Bible order.
       </p>
+      <p className="select-hint"><span aria-hidden="true">✎</span><span><strong>Tap and drag to select and highlight words.</strong> Tap a word, then tap a second spot (or drag the handles) to select everything between. Tap ⋯ beside a verse to save, comment or copy.</span></p>
       <div className="verse-list">
         {passages.map((g) => (
           <PassageCard key={`${g[0].c}:${g[0].v}`} verses={g} hideCat={cat.id} term={filter} />

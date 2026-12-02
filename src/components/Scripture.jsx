@@ -3,12 +3,14 @@ import { parseRef } from '../data/proverbs.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { useSelection } from '../lib/Selection.jsx';
 import VerseText from './VerseText.jsx';
+import { useHighlights } from '../lib/Highlights.jsx';
 
 // Verses on their own lines with superscript numbers, a ⋯ options button to the
 // left of each, and optional section headings / breaks (Map verse -> heading).
 export default function Scripture({ verses, breaks, term, anchors }) {
   const { open, isSelected } = useSelection();
   const { favorites } = useAuth();
+  const { clearSel } = useHighlights();
 
   const saved = useMemo(() => {
     const set = new Set();
@@ -32,7 +34,10 @@ export default function Scripture({ verses, breaks, term, anchors }) {
             <div className={`sv ${selected ? 'sel' : ''}`} id={anchors ? `v${v.v}` : undefined}>
               <button
                 className={`vdot ${isSaved ? 'saved' : ''} ${selected ? 'on' : ''}`}
-                onClick={() => open(v.c, v.v)}
+                onClick={() => {
+                  clearSel();
+                  open(v.c, v.v);
+                }}
                 aria-label={`Options for verse ${v.v}${isSaved ? ' (saved)' : ''}`}
                 title={isSaved ? 'Saved · options' : 'Save, comment or copy'}
               >

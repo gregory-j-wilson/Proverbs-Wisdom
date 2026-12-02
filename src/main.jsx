@@ -26,11 +26,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <HighlightsProvider>
-          <SelectionProvider>
+        <SelectionProvider>
+          <HighlightsProvider>
             <App />
-          </SelectionProvider>
-        </HighlightsProvider>
+          </HighlightsProvider>
+        </SelectionProvider>
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>

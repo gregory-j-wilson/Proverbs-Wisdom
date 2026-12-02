@@ -33,7 +33,7 @@ export default function Chapter() {
       </Link>
       <article className="chapter-card">
         <h1>Proverbs {n}</h1>
-        <p className="muted small">Tap ⋯ beside any verse to save, comment on or copy it, or select several verses.</p>
+        <p className="select-hint"><span aria-hidden="true">✎</span><span><strong>Tap and drag to select and highlight words.</strong> Tap a word, then tap a second spot (or drag the handles) to select everything between. Tap ⋯ beside a verse to save, comment or copy.</span></p>
         <Scripture verses={verses} breaks={sectionBreaks(n, verses)} anchors />
       </article>
       <div className="pager">
