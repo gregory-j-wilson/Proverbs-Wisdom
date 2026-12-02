@@ -4,12 +4,7 @@ import { CATEGORY_MAP, refOf } from '../data/proverbs.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { HeartIcon, CommentIcon, CopyIcon } from './Icons.jsx';
 import Comments from './Comments.jsx';
-
-function highlight(text, term) {
-  if (!term) return text;
-  const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig');
-  return text.split(re).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
-}
+import VerseText from './VerseText.jsx';
 
 export default function VerseCard({ verse, showCats = true, hideCat, term, featured }) {
   const ref = refOf(verse);
@@ -47,7 +42,7 @@ export default function VerseCard({ verse, showCats = true, hideCat, term, featu
           </button>
         </div>
       </div>
-      <p className="verse-text">{highlight(verse.t, term)}</p>
+      <p className="verse-text"><VerseText verse={verse} term={term} /></p>
       {showCats && (
         <div className="chips">
           {verse.cats

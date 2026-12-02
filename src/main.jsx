@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { AuthProvider } from './lib/AuthContext.jsx';
 import { SelectionProvider } from './lib/Selection.jsx';
+import { HighlightsProvider } from './lib/Highlights.jsx';
 import './styles.css';
 
 // Google Translate replaces text nodes inside React-managed elements; without
@@ -25,9 +26,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <SelectionProvider>
-          <App />
-        </SelectionProvider>
+        <HighlightsProvider>
+          <SelectionProvider>
+            <App />
+          </SelectionProvider>
+        </HighlightsProvider>
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>

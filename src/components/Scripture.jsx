@@ -2,12 +2,7 @@ import { Fragment, useMemo } from 'react';
 import { parseRef } from '../data/proverbs.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { useSelection } from '../lib/Selection.jsx';
-
-function highlight(text, term) {
-  if (!term) return text;
-  const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig');
-  return text.split(re).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
-}
+import VerseText from './VerseText.jsx';
 
 // Verses on their own lines with superscript numbers, a ⋯ options button to the
 // left of each, and optional section headings / breaks (Map verse -> heading).
@@ -45,7 +40,7 @@ export default function Scripture({ verses, breaks, term, anchors }) {
               </button>
               <p>
                 <sup className="notranslate" translate="no">{v.v}</sup>
-                {highlight(v.t, term)}
+                <VerseText verse={v} term={term} />
               </p>
             </div>
           </Fragment>

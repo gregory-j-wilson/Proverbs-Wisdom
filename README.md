@@ -9,13 +9,16 @@ Coffee-house theme: dark brown, beige, gold, forest green and plum, set in Cormo
 - **20 categories**, from Words & Speech and Money to Anger and Friendship. Every verse is in at least one.
 - **Chapters** view (with today's chapter), **search**, verse of the day and random "Coffee Break" verses.
 - **Accounts** (sign up and sign in), **saved verses and categories** ("My Cup"), and **comments** on any verse.
+- **Word highlighting** in four colors: select words in any verse (or across verses) when signed in.
+- **Google Translate** language picker in the header.
 
 ## Stack
 - Vite + React + React Router (`src/`)
 - Netlify Functions (`netlify/functions/`) using **Netlify Blobs** for storage:
   - `users` store: accounts (passwords hashed with scrypt)
   - `favorites` store: one record per user
-  - `comments` store: one blob per comment, keyed `<chapter>-<verse>/<id>`
+  - `comments` store: one blob per comment, keyed `<chapter>_<verse>[-<end>]/<id>`
+  - `highlights` store: one record per user (verse ref, character offsets, color)
 - Signed auth tokens (HMAC). Set an `AUTH_SECRET` env var in Netlify, or the app creates one and keeps it in Blobs.
 
 ## Develop

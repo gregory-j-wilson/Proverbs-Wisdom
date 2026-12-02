@@ -8,6 +8,7 @@ function localFunctions() {
     [/^\/api\/auth\/[^/]+$/, './netlify/functions/auth.mjs'],
     [/^\/api\/favorites$/, './netlify/functions/favorites.mjs'],
     [/^\/api\/comments$/, './netlify/functions/comments.mjs'],
+    [/^\/api\/highlights$/, './netlify/functions/highlights.mjs'],
   ];
   return {
     name: 'local-netlify-functions',

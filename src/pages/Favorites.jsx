@@ -2,11 +2,13 @@ import { Link } from 'react-router-dom';
 import CategoryCard from '../components/CategoryCard.jsx';
 import PassageCard from '../components/PassageCard.jsx';
 import CoffeeCup from '../components/CoffeeCup.jsx';
-import { CATEGORY_MAP, parseRef, passageOf } from '../data/proverbs.js';
+import { CATEGORY_MAP, getVerse, groupPassages, parseRef, passageOf } from '../data/proverbs.js';
+import { useHighlights } from '../lib/Highlights.jsx';
 import { useAuth } from '../lib/AuthContext.jsx';
 
 export default function Favorites() {
   const { user, ready, favorites } = useAuth();
+  const { byRef } = useHighlights();
   if (!ready) return <div className="wrap section muted">Brewing…</div>;
 
   if (!user) {
@@ -23,6 +25,12 @@ export default function Favorites() {
   }
 
   const cats = favorites.categories.map((id) => CATEGORY_MAP[id]).filter(Boolean);
+  const highlighted = groupPassages(
+    [...byRef.keys()]
+      .map(getVerse)
+      .filter(Boolean)
+      .sort((a, b) => a.c - b.c || a.v - b.v)
+  );
   const passages = favorites.verses
     .filter((r) => parseRef(r))
     .sort((a, b) => parseRef(a).c - parseRef(b).c || parseRef(a).from - parseRef(b).from)
@@ -56,6 +64,19 @@ export default function Favorites() {
         </div>
       ) : (
         <p className="muted">No verses saved yet. Tap ⋯ beside any verse, or the heart on a verse card, to keep it here.</p>
+      )}
+
+      <h2>My highlights</h2>
+      {highlighted.length ? (
+        <div className="verse-list">
+          {highlighted.map((g) => (
+            <PassageCard key={`hl-${g[0].c}:${g[0].v}`} verses={g} showCats={false} />
+          ))}
+        </div>
+      ) : (
+        <p className="muted">
+          No highlights yet. Select words in any verse and pick a color to highlight them.
+        </p>
       )}
     </div>
   );
