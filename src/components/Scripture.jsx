@@ -7,8 +7,8 @@ import { useHighlights } from '../lib/Highlights.jsx';
 
 // Verses on their own lines with superscript numbers, a ⋯ options button to the
 // left of each, and optional section headings / breaks (Map verse -> heading).
-export default function Scripture({ verses, breaks, term, anchors }) {
-  const { open, isSelected } = useSelection();
+export default function Scripture({ verses, breaks, term, anchors, counts }) {
+  const { open, isSelected, openComments } = useSelection();
   const { favorites } = useAuth();
   const { clearSel } = useHighlights();
 
@@ -46,6 +46,17 @@ export default function Scripture({ verses, breaks, term, anchors }) {
               <p>
                 <sup className="notranslate" translate="no">{v.v}</sup>
                 <VerseText verse={v} term={term} />
+                {counts?.get(v.v) && (
+                  <button
+                    className="comment-bubble notranslate"
+                    translate="no"
+                    onClick={() => openComments(counts.get(v.v).ref)}
+                    aria-label={`${counts.get(v.v).count} reflections on verse ${v.v}`}
+                    title="Read reflections"
+                  >
+                    💬 {counts.get(v.v).count}
+                  </button>
+                )}
               </p>
             </div>
           </Fragment>

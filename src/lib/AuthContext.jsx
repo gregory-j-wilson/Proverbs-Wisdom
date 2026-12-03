@@ -8,6 +8,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [ready, setReady] = useState(false);
   const [favorites, setFavorites] = useState(EMPTY);
+  const [notice, setNotice] = useState(null); // { kind: 'login' | 'signup', name }
 
   const loadFavorites = useCallback(async () => {
     try {
@@ -32,6 +33,7 @@ export function AuthProvider({ children }) {
     const { token, user } = await api(`auth/${mode}`, { method: 'POST', body: fields });
     tokenStore.set(token);
     setUser(user);
+    setNotice({ kind: mode, name: user.name, at: Date.now() });
     await loadFavorites();
     return user;
   };
@@ -67,6 +69,8 @@ export function AuthProvider({ children }) {
         login: (f) => authenticate('login', f),
         signup: (f) => authenticate('signup', f),
         logout,
+        notice,
+        dismissNotice: () => setNotice(null),
         toggleVerse: (ref) => toggle('verses', ref),
         toggleCategory: (id) => toggle('categories', id),
         isFavVerse: (ref) => favorites.verses.includes(ref),

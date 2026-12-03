@@ -75,7 +75,7 @@ export default function Favorites() {
         </div>
       ) : (
         <p className="muted">
-          No highlights yet. Select words in any verse and pick a color to highlight them.
+          No highlights yet. Tap a word in any verse, tap a second spot, then pick a color.
         </p>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { chapterLength, makeRef, passageOf } from '../data/proverbs.js';
+import { chapterLength, makeRef, parseRef, passageOf } from '../data/proverbs.js';
 import { useAuth } from './AuthContext.jsx';
 import { HeartIcon, CommentIcon, CopyIcon } from '../components/Icons.jsx';
 import Comments from '../components/Comments.jsx';
@@ -19,6 +19,11 @@ export function SelectionProvider({ children }) {
   const value = {
     sel,
     open: (c, v) => setSel((s) => (s && s.c === c && s.from === v && s.to === v ? null : { c, from: v, to: v })),
+    // Open a verse or range with its comments showing, e.g. from a comment count.
+    openComments: (ref) => {
+      const p = parseRef(ref);
+      if (p) setSel({ c: p.c, from: p.from, to: p.to, comments: true });
+    },
     setTo: (to) => setSel((s) => s && { ...s, to: Math.min(Math.max(to, s.from), chapterLength(s.c)) }),
     close: () => setSel(null),
     isSelected: (v) => !!sel && sel.c === v.c && v.v >= sel.from && v.v <= sel.to,
@@ -42,7 +47,7 @@ function VerseSheet() {
   const navigate = useNavigate();
   const location = useLocation();
   const [toText, setToText] = useState(String(sel.to));
-  const [showComments, setShowComments] = useState(false);
+  const [showComments, setShowComments] = useState(!!sel.comments);
   const [copied, setCopied] = useState(false);
   const max = chapterLength(sel.c);
   const ref = makeRef(sel.c, sel.from, sel.to);
@@ -130,7 +135,7 @@ function VerseSheet() {
           </button>
         </div>
 
-        {showComments && <Comments key={ref} verseRef={ref} />}
+        {showComments && <Comments key={ref} verseRef={ref} placeholder="Share a reflection on this verse…" />}
       </div>
     </div>
   );

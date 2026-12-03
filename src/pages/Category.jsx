@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import PassageCard from '../components/PassageCard.jsx';
+import Discussion from '../components/Discussion.jsx';
 import { HeartIcon } from '../components/Icons.jsx';
 import { CATEGORIES, CATEGORY_MAP, cupsFor, groupPassages, versesIn } from '../data/proverbs.js';
 import { useAuth } from '../lib/AuthContext.jsx';
@@ -77,6 +78,13 @@ export default function Category() {
           <PassageCard key={`${g[0].c}:${g[0].v}`} verses={g} hideCat={cat.id} term={filter} />
         ))}
       </div>
+
+      <Discussion
+        threadRef={`cat-${cat.id}`}
+        title={`Talk about ${cat.title}`}
+        intro={`How are you growing in ${cat.title.toLowerCase()}? Share a lesson, a struggle, a question, or a verse that helped.`}
+        placeholder={`Share your thoughts on ${cat.title.toLowerCase()}…`}
+      />
 
       <p className="center">
         <Link to={`/categories/${next.id}`} className="btn btn-ghost">

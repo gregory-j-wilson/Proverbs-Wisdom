@@ -4,6 +4,7 @@ import { useAuth } from '../lib/AuthContext.jsx';
 import { useSelection } from '../lib/Selection.jsx';
 import { BeanIcon, MenuIcon } from './Icons.jsx';
 import LanguagePicker from './LanguagePicker.jsx';
+import WelcomeNotice from './WelcomeNotice.jsx';
 
 const NAV = [
   ['/introduction', 'Introduction'],
@@ -56,6 +57,7 @@ export default function Layout() {
           </nav>
         </div>
       </header>
+      <WelcomeNotice />
       <main>
         <Outlet />
       </main>
