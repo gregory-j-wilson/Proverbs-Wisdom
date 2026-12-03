@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import CoffeeCup from '../components/CoffeeCup.jsx';
 import { useAuth } from '../lib/AuthContext.jsx';
 
@@ -7,7 +7,10 @@ export default function Login() {
   const { login, signup, user } = useAuth();
   const navigate = useNavigate();
   const { state } = useLocation();
-  const [mode, setMode] = useState('login');
+  const [params] = useSearchParams();
+  const wantsJoin = params.get('mode') === 'join';
+  const [mode, setMode] = useState(wantsJoin ? 'signup' : 'login');
+  useEffect(() => setMode(wantsJoin ? 'signup' : 'login'), [wantsJoin]);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -43,7 +46,7 @@ export default function Login() {
     <div className="wrap section auth">
       <div className="auth-card">
         <CoffeeCup size={84} />
-        <h1>{mode === 'login' ? 'Welcome back' : 'Pull up a chair'}</h1>
+        <h1>{mode === 'login' ? 'Welcome back' : 'Join the Club'}</h1>
         <p className="muted">
           {state?.msg || 'Save favorite verses and categories, and share reflections with other readers.'}
         </p>
@@ -52,7 +55,7 @@ export default function Login() {
             Sign in
           </button>
           <button className={mode === 'signup' ? 'on' : ''} onClick={() => setMode('signup')} type="button">
-            Create account
+            Join the Club
           </button>
         </div>
         <form onSubmit={submit}>
@@ -79,7 +82,7 @@ export default function Login() {
           </label>
           {err && <p className="error">{err}</p>}
           <button className="btn btn-gold full" disabled={busy}>
-            {busy ? 'One moment…' : mode === 'login' ? 'Sign in' : 'Create account'}
+            {busy ? 'One moment…' : mode === 'login' ? 'Sign in' : 'Join the Club — it’s free'}
           </button>
         </form>
       </div>

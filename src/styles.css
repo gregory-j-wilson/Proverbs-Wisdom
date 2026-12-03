@@ -563,3 +563,46 @@ body.sel-dragging .sel-handle, body.sel-dragging .sel-knob, body.sel-dragging .s
   border-radius: 999px; padding: 0 7px; font-size: .75rem; line-height: 1.5; font-family: var(--serif);
 }
 .comment-bubble:hover { background: var(--green-2); color: #fff8ea; }
+
+/* Join the Club / Sign in calls to action */
+.btn-join {
+  background: linear-gradient(180deg, #e7bf63, #b8863a); color: #23150d;
+  box-shadow: 0 6px 18px rgba(212, 169, 79, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  border: 1px solid #f0cf80;
+}
+.btn-join:hover { color: #23150d; box-shadow: 0 8px 24px rgba(212, 169, 79, 0.5); }
+.btn-signin { background: rgba(239, 227, 204, 0.08); color: var(--beige); border: 1px solid rgba(239, 227, 204, 0.55); }
+.btn-signin:hover { color: var(--gold); border-color: var(--gold); }
+.btn.big { padding: 13px 28px; font-size: 1.2rem; justify-content: center; }
+
+.nav-auth { display: flex; align-items: center; gap: 8px; margin-left: 4px; }
+.nav .nav-join {
+  background: linear-gradient(180deg, #e7bf63, #b8863a); color: #23150d; font-family: var(--display); font-weight: 700;
+  border: 1px solid #f0cf80; box-shadow: 0 4px 14px rgba(212, 169, 79, 0.3);
+}
+.nav .nav-join:hover { color: #23150d; filter: brightness(1.06); }
+.nav .nav-cta { font-weight: 600; }
+@media (max-width: 860px) {
+  .nav-auth { flex-direction: column; align-items: stretch; gap: 10px; margin: 10px 0 0; }
+  .nav .nav-auth a { text-align: center; padding: 12px; font-size: 1.1rem; }
+}
+
+.hero-join { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.hero-join-note { color: var(--muted); font-size: .9rem; font-style: italic; }
+
+.club-band {
+  position: relative; padding: 52px 0;
+  background:
+    radial-gradient(ellipse at 85% 30%, rgba(212, 169, 79, 0.18), transparent 55%),
+    linear-gradient(135deg, var(--purple) 0%, #2c1f38 55%, #24170f 100%);
+  border-top: 1px solid rgba(212, 169, 79, 0.35); border-bottom: 1px solid rgba(212, 169, 79, 0.35);
+}
+.club-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; }
+.club-band h2 { margin: 0 0 14px; }
+.club-perks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; color: var(--beige-2); font-size: 1.08rem; }
+.club-actions { display: grid; gap: 12px; text-align: center; }
+.club-actions .small { color: var(--muted); margin: 0; }
+@media (max-width: 760px) {
+  .club-inner { grid-template-columns: 1fr; }
+  .hero-join .btn { flex: 1; justify-content: center; }
+}

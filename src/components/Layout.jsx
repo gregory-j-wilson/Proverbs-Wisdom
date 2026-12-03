@@ -50,9 +50,14 @@ export default function Layout() {
                 {user.name.split(' ')[0]} · Sign out
               </button>
             ) : (
-              <NavLink to="/login" className="nav-cta">
-                Sign in
-              </NavLink>
+              <div className="nav-auth">
+                <Link to="/login" className="nav-cta">
+                  Sign in
+                </Link>
+                <Link to="/login?mode=join" className="nav-join">
+                  Join the Club
+                </Link>
+              </div>
             )}
           </nav>
         </div>
