@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import CoffeeCup from '../components/CoffeeCup.jsx';
 import VerseCard from '../components/VerseCard.jsx';
 import CategoryCard from '../components/CategoryCard.jsx';
-import { CATEGORIES, VERSES, getVerse, randomVerse, verseOfTheDay } from '../data/proverbs.js';
+import { CATEGORIES, VERSES, getVerse, randomVerse } from '../data/proverbs.js';
 
 export default function Home() {
-  const daily = verseOfTheDay();
+  const today = Math.min(new Date().getDate(), 31);
   const [refill, setRefill] = useState(null);
   const foundation = getVerse('1:7');
 
@@ -41,9 +41,11 @@ export default function Home() {
       <section className="wrap section">
         <div className="section-head">
           <h2>Today’s Brew</h2>
-          <p className="muted">A proverb for today, the same for everyone who stops by.</p>
+          <p className="muted">One chapter of Proverbs for each day of the month. Today’s is chapter {today}.</p>
         </div>
-        <VerseCard verse={daily} featured />
+        <Link to={`/chapters/${today}`} className="btn btn-gold">
+          Read Proverbs {today}
+        </Link>
       </section>
 
       <section className="foundation-band">
