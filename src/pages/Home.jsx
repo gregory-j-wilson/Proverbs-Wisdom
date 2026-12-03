@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import CoffeeCup from '../components/CoffeeCup.jsx';
+import CoffeeBeans from '../components/CoffeeBeans.jsx';
 import VerseCard from '../components/VerseCard.jsx';
 import CategoryCard from '../components/CategoryCard.jsx';
 import { CATEGORIES, VERSES, getVerse, randomVerse } from '../data/proverbs.js';
@@ -38,14 +39,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap section">
-        <div className="section-head">
-          <h2>Today’s Brew</h2>
-          <p className="muted">One chapter of Proverbs for each day of the month. Today’s is chapter {today}.</p>
+      <section className="brew-band">
+        <CoffeeBeans corner="top-right" />
+        <CoffeeBeans corner="bottom-left" />
+        <div className="wrap">
+          <p className="eyebrow">Today’s Brew</p>
+          <h2>Proverbs {today}</h2>
+          <p className="brew-text">Read today’s chapter with your morning coffee. Thirty-one chapters, one for each day of the month.</p>
+          <Link to={`/chapters/${today}`} className="btn btn-gold">
+            Read Proverbs {today}
+          </Link>
         </div>
-        <Link to={`/chapters/${today}`} className="btn btn-gold">
-          Read Proverbs {today}
-        </Link>
       </section>
 
       <section className="foundation-band">

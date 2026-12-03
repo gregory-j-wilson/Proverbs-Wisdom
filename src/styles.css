@@ -485,3 +485,25 @@ body.textsel-open main { padding-bottom: 150px; }
 }
 /* While dragging, let position lookups see the text under the handles. */
 body.sel-dragging .sel-handle, body.sel-dragging .sel-knob, body.sel-dragging .sel-knob::after { pointer-events: none; }
+
+/* Today's Brew band: lighter roast with scattered beans */
+.brew-band {
+  position: relative; overflow: hidden; padding: 56px 0 60px;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(255, 228, 180, 0.14), transparent 55%),
+    linear-gradient(135deg, #8a5a36 0%, #6e4527 45%, #553420 100%);
+  border-top: 1px solid rgba(212, 169, 79, 0.35);
+  border-bottom: 1px solid rgba(212, 169, 79, 0.35);
+}
+.brew-band .wrap { position: relative; z-index: 1; }
+.brew-band .eyebrow { color: #f3d28a; }
+.brew-band h2 { margin: 0 0 6px; color: var(--paper); font-size: clamp(2rem, 5vw, 2.8rem); }
+.brew-band .brew-text { color: #f0dfc2; margin: 0 0 22px; max-width: 520px; }
+.beans { position: absolute; width: 440px; height: auto; pointer-events: none; }
+.beans-top-right { top: -18px; right: -30px; }
+.beans-bottom-left { bottom: -18px; left: -26px; transform: rotate(180deg); width: 340px; opacity: .9; }
+@media (max-width: 600px) {
+  .beans-top-right { width: 210px; top: -16px; right: -28px; opacity: .85; }
+  .beans-bottom-left { width: 170px; bottom: -18px; left: -34px; opacity: .7; }
+  .brew-band { padding: 44px 0 52px; }
+}
