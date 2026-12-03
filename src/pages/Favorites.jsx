@@ -4,6 +4,7 @@ import PassageCard from '../components/PassageCard.jsx';
 import CoffeeCup from '../components/CoffeeCup.jsx';
 import { CATEGORY_MAP, getVerse, groupPassages, parseRef, passageOf } from '../data/proverbs.js';
 import { useHighlights } from '../lib/Highlights.jsx';
+import DeleteAccount from '../components/DeleteAccount.jsx';
 import { useAuth } from '../lib/AuthContext.jsx';
 
 export default function Favorites() {
@@ -78,6 +79,7 @@ export default function Favorites() {
           No highlights yet. Tap a word in any verse, tap a second spot, then pick a color.
         </p>
       )}
+      <DeleteAccount />
     </div>
   );
 }

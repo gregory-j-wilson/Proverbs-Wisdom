@@ -34,6 +34,10 @@ npm run dev          # API runs in Vite too; data goes to ./.data
 ## Deploy
 Connect the repo to Netlify. `netlify.toml` sets the build (`npm run build`, publish `dist`) and the functions. Blobs need no setup.
 
+## Install as an app / Google Play
+The site is an installable PWA (manifest, icons, offline service worker). See [GOOGLE_PLAY.md](GOOGLE_PLAY.md)
+for packaging it as an Android app for the Play Store. Store graphics are in `store/`.
+
 ## Data
 `data/wmb-proverbs-source.json` holds the WMB text of Proverbs (public domain). `npm run build:data` regenerates
 `src/data/proverbs.json`, tagging verses with the keyword rules in `src/data/categories.js` and the

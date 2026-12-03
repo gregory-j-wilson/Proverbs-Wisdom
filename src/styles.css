@@ -606,3 +606,16 @@ body.sel-dragging .sel-handle, body.sel-dragging .sel-knob, body.sel-dragging .s
   .club-inner { grid-template-columns: 1fr; }
   .hero-join .btn { flex: 1; justify-content: center; }
 }
+
+/* Account deletion */
+.account-box { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
+.account-box h2 { font-size: 1.4rem; margin: 0 0 8px; }
+.link-btn.danger { color: #e3a08a; font-size: .95rem; }
+.delete-form { max-width: 520px; background: rgba(160, 64, 44, 0.12); border: 1px solid rgba(227, 160, 138, 0.4); border-radius: 12px; padding: 14px 16px; }
+.delete-form p { margin: 0 0 10px; color: var(--beige-2); }
+.delete-form label { display: grid; gap: 4px; font-size: .95rem; }
+.delete-form input { background: var(--bg-2); border: 1px solid var(--line); color: var(--beige); border-radius: 10px; padding: 9px 12px; }
+.delete-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.btn-danger { background: #a0402c; color: #fff4ea; }
+.btn-danger:hover { color: #fff; background: #b54a33; }
+.site-footer .fine a { color: var(--gold); }

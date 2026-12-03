@@ -45,6 +45,24 @@ export default async (req) => {
     return json({ token: await signToken(user), user: publicUser(user) });
   }
 
+  // Permanently delete the signed-in account and everything it created.
+  if (action === 'delete') {
+    const user = await userFromRequest(req);
+    if (!user) return error('Please sign in.', 401);
+    if (!(await verifyPassword(String(password), user))) return error('Password is incorrect.', 401);
+    const comments = store('comments');
+    const { blobs } = await comments.list();
+    for (const b of blobs) {
+      const c = await comments.get(b.key);
+      if (c?.userId === user.id) await comments.delete(b.key);
+    }
+    await store('favorites').delete(user.id);
+    await store('highlights').delete(user.id);
+    await users.delete(`email/${user.email}`);
+    await users.delete(`id/${user.id}`);
+    return json({ ok: true });
+  }
+
   return error('Not found', 404);
 };
 

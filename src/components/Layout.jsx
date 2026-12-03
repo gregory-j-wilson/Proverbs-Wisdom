@@ -70,7 +70,8 @@ export default function Layout() {
         <div className="wrap">
           <p className="footer-verse">“Through wisdom a house is built; by understanding it is established.” <span>Proverbs 24:3</span></p>
           <p className="fine">
-            Scripture quotations from the World Messianic Bible (WMB), public domain. Brewed with care ☕
+            Scripture quotations from the World Messianic Bible (WMB), public domain. Brewed with care ☕ ·{' '}
+            <Link to="/privacy">Privacy</Link>
           </p>
         </div>
       </footer>

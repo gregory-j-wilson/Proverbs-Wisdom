@@ -22,6 +22,11 @@ if (typeof Node === 'function' && Node.prototype) {
   };
 }
 
+// Service worker: installable app + offline reading (production builds only).
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
